@@ -13,7 +13,7 @@ jobs:
   analysis:
     if: github.repository == 'Guebly/guebly-readme-stats'
     name: Scorecard analysis
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux]
     permissions:
       # Needed if using Code scanning alerts
       security-events: write

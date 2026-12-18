@@ -24,7 +24,7 @@ jobs:
   closeEmptyIssuesAndTemplates:
     if: github.repository == 'Guebly/guebly-readme-stats'
     name: Close empty issues
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux]
     steps:
       # NOTE: Retrieve issue templates.
       - uses: actions/checkout@v6.0.2

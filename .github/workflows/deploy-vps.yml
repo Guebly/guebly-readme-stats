@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux]
     permissions: { contents: read, packages: write }
     steps:
       - uses: actions/checkout@v4
@@ -29,11 +29,11 @@ jobs:
           tags: |
             ghcr.io/guebly/readme-stats:${{ github.sha }}
             ghcr.io/guebly/readme-stats:latest
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          cache-from: type=local,src=/tmp/buildx-cache-readme-stats
+          cache-to: type=local,dest=/tmp/buildx-cache-readme-stats,mode=max
   deploy:
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux]
     permissions: { contents: read, packages: read }
     steps:
       - name: Configura chave SSH
